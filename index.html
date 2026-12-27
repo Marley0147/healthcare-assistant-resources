@@ -2,207 +2,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free healthcare assistant learning quizzes and educational resources.">
-  <title>Healthcare Assistant Learning Quiz</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px;
-      font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      color: #183047;
-    }
-    main {
-      max-width: 650px;
-      margin: 30px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 5px 25px #00000012;
-    }
-    h1 { color: #176b58; }
-    .muted { color: #637381; }
-    .progress {
-      height: 8px;
-      background: #e4eaf0;
-      border-radius: 10px;
-      overflow: hidden;
-      margin: 20px 0;
-    }
-    #bar {
-      height: 100%;
-      width: 0;
-      background: #16866c;
-      transition: width .2s;
-    }
-    .option {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0;
-      border: 1px solid #ccd6df;
-      border-radius: 9px;
-      background: white;
-      text-align: left;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .option:disabled { cursor: default; opacity: 1; }
-    .correct { background: #e0f5e9; border-color: #23834b; }
-    .wrong { background: #ffe8e8; border-color: #c63d3d; }
-    button.primary {
-      padding: 13px 22px;
-      background: #176b58;
-      color: white;
-      border: 0;
-      border-radius: 9px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    #feedback { margin: 18px 0; line-height: 1.5; }
-    footer { margin-top: 25px; font-size: 13px; color: #637381; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free healthcare assistant learning quizzes covering vital signs, infection control, patient safety and personal care.">
+<title>Healthcare Assistant Learning Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f1f5f7;color:#203447;font-family:Arial,sans-serif}
+main{max-width:720px;margin:25px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 5px 25px #0001}
+header{background:#176b58;color:white;padding:23px;border-radius:12px}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;line-height:1.5}
+h2{color:#176b58}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+select{width:100%;padding:13px;border:1px solid #ccd6df;border-radius:8px;background:white;font-size:15px}
+button{cursor:pointer}
+.primary{background:#176b58;color:white;border:0;border-radius:8px;padding:13px 19px;font-size:15px}
+.secondary{background:#e9f2ef;color:#176b58;border:0;border-radius:8px;padding:12px 18px}
+.full{width:100%;margin-top:20px}
+.progress{height:9px;background:#e5ebed;border-radius:20px;margin:17px 0;overflow:hidden}
+#bar{height:100%;width:0;background:#16866c;transition:width .2s}
+.meta{color:#647786;font-size:14px}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid #ccd6df;border-radius:9px;padding:14px;margin:10px 0;font-size:15px}
+.option.correct{background:#e4f5e9;border-color:#27844b}
+.option.wrong{background:#ffeaea;border-color:#c34a4a}
+.option:disabled{color:#203447;opacity:1}
+#feedback{padding:13px;background:#f1f5f7;border-radius:9px;line-height:1.6}
+.hidden{display:none}
+.stat{background:#f0f6f4;padding:14px;border-radius:9px;text-align:center}
+footer{margin-top:25px;font-size:12px;color:#657785;line-height:1.6}
+</style>
 </head>
 <body>
 <main>
-  <h1>Healthcare Assistant Learning Quiz</h1>
-  <p class="muted">Test your knowledge of basic patient care.</p>
+<header>
+<h1>Healthcare Assistant Learning Hub</h1>
+<p>Learn, practise and improve your knowledge of safe and compassionate patient care.</p>
+</header>
 
-  <div id="quiz">
-    <p id="counter"></p>
-    <div class="progress"><div id="bar"></div></div>
-    <h2 id="question"></h2>
-    <div id="options"></div>
-    <p id="feedback" aria-live="polite"></p>
-    <button class="primary" id="next" hidden>Next question</button>
-  </div>
+<section id="setup">
+<h2>Choose your learning session</h2>
+<p class="meta">Explore 50 educational questions across four healthcare categories.</p>
 
-  <div id="result" hidden>
-    <h2>Quiz completed!</h2>
-    <p id="score"></p>
-    <button class="primary" onclick="restart()">Try again</button>
-  </div>
+<label for="category">Learning category</label>
+<select id="category">
+<option value="All">All categories</option>
+<option>Vital Signs</option>
+<option>Infection Prevention</option>
+<option>Patient Safety</option>
+<option>Personal Care</option>
+</select>
 
-  <footer>
-    Healthcare Assistant Resources · Educational use only.
-    Follow professional training and workplace policies.
-  </footer>
+<label for="level">Difficulty level</label>
+<select id="level">
+<option value="All">All levels</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<button class="primary full" id="start">Start learning</button>
+</section>
+
+<section id="quiz" class="hidden">
+<p id="counter" class="meta"></p>
+<p id="details" class="meta"></p>
+<div class="progress"><div id="bar"></div></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback" aria-live="polite" class="hidden"></p>
+<button id="next" class="primary full hidden">Next question</button>
+</section>
+
+<section id="result" class="hidden">
+<h2>Session completed!</h2>
+<div class="stat">
+<h1 id="score"></h1>
+<p id="percentage"></p>
+<p id="remark"></p>
+</div>
+<h3>Session summary</h3>
+<p id="summary"></p>
+<button class="primary full" onclick="restart()">Try another session</button>
+<button class="secondary full" onclick="showAll()">Back to learning menu</button>
+</section>
+
+<footer>
+<strong>Healthcare Assistant Resources</strong><br>
+Created by Okechukwu Onah.<br>
+Educational resource only. This quiz is not a clinical competency assessment or a substitute for supervised training, professional guidance or workplace protocols. Always follow individual care plans and escalate concerns appropriately.
+</footer>
 </main>
 
 <script>
 const questions = [
-  {
-    q: "What is a commonly accepted resting adult pulse range?",
-    a: ["20–40 bpm", "60–100 bpm", "120–150 bpm", "150–180 bpm"],
-    correct: 1,
-    why: "A typical resting adult pulse is 60–100 beats per minute."
-  },
-  {
-    q: "What does SpO2 measure?",
-    a: ["Blood pressure", "Body temperature", "Oxygen saturation", "Blood sugar"],
-    correct: 2,
-    why: "SpO2 estimates the percentage of haemoglobin carrying oxygen."
-  },
-  {
-    q: "What is the typical resting adult respiratory rate?",
-    a: ["4–8 breaths/min", "12–20 breaths/min", "30–40 breaths/min", "40–50 breaths/min"],
-    correct: 1,
-    why: "A typical resting adult respiratory rate is 12–20 breaths per minute."
-  },
-  {
-    q: "What should you do when a patient has an abnormal observation?",
-    a: ["Ignore it", "Change the reading", "Report it promptly", "Wait until tomorrow"],
-    correct: 2,
-    why: "Report concerning readings promptly to the supervising healthcare professional."
-  },
-  {
-    q: "Which action helps prevent infection?",
-    a: ["Skipping handwashing", "Hand hygiene", "Reusing disposable gloves", "Sharing equipment without cleaning"],
-    correct: 1,
-    why: "Proper hand hygiene is essential for preventing the spread of infection."
-  }
+{c:"Vital Signs",l:"Beginner",q:"What is the typical resting pulse range for a healthy adult?",a:["20–40 bpm","60–100 bpm","110–140 bpm","150–180 bpm"],x:1,e:"A commonly accepted resting adult pulse range is 60–100 beats per minute."},
+{c:"Vital Signs",l:"Beginner",q:"What does SpO2 measure?",a:["Blood pressure","Blood glucose","Estimated oxygen saturation","Body temperature"],x:2,e:"SpO2 is an estimate of the percentage of haemoglobin carrying oxygen."},
+{c:"Vital Signs",l:"Beginner",q:"What is the typical resting respiratory rate for an adult?",a:["4–8 breaths/min","12–20 breaths/min","25–35 breaths/min","40–50 breaths/min"],x:1,e:"A typical resting adult respiratory rate is 12–20 breaths per minute."},
+{c:"Vital Signs",l:"Beginner",q:"What unit is used to record blood pressure?",a:["BPM","Degrees Celsius","mmHg","Litres"],x:2,e:"Blood pressure is recorded in millimetres of mercury (mmHg)."},
+{c:"Vital Signs",l:"Beginner",q:"Which instrument measures body temperature?",a:["Thermometer","Stethoscope","Sphygmomanometer","Glucometer"],x:0,e:"A thermometer is used to measure body temperature."},
+{c:"Vital Signs",l:"Beginner",q:"What does the top number in a blood pressure reading represent?",a:["Diastolic pressure","Systolic pressure","Pulse rate","Oxygen level"],x:1,e:"Systolic pressure is the pressure when the heart contracts."},
+{c:"Vital Signs",l:"Beginner",q:"What does a pulse oximeter usually display?",a:["Temperature and weight","SpO2 and pulse rate","Blood glucose and pressure","Respiratory rate and height"],x:1,e:"A pulse oximeter commonly displays oxygen saturation and pulse rate."},
+{c:"Vital Signs",l:"Intermediate",q:"A patient has a pulse of 120 bpm at rest. What is the appropriate response?",a:["Ignore it","Change the recorded value","Report and escalate according to protocol","Wait until the next day"],x:2,e:"A resting pulse of 120 bpm is outside the usual adult range and should be reported promptly, considering symptoms and the patient's care plan."},
+{c:"Vital Signs",l:"Intermediate",q:"How should respiratory rate generally be measured?",a:["Count breaths for an appropriate timed interval","Ask the patient to guess","Count heartbeats","Measure body temperature"],x:0,e:"Observe chest or abdominal movement and count breaths over an appropriate timed interval, following workplace procedure."},
+{c:"Vital Signs",l:"Intermediate",q:"What should you do if a blood pressure reading seems unusual?",a:["Alter the result","Ignore the monitor","Check technique and equipment, repeat if appropriate and escalate","Record a normal value"],x:2,e:"Check correct positioning and equipment, repeat when appropriate under protocol, and report concerning results."},
+{c:"Vital Signs",l:"Intermediate",q:"Which factor can affect a pulse oximeter reading?",a:["Nail polish or poor circulation","Hair length","Shoe size","Height alone"],x:0,e:"Poor circulation, movement, nail products and other factors can affect pulse oximeter accuracy."},
+{c:"Vital Signs",l:"Intermediate",q:"A patient is struggling to breathe. What should you do?",a:["Leave them alone","Seek urgent clinical assistance","Offer food","Wait for the next routine observation"],x:1,e:"Breathing difficulty can be an emergency. Seek immediate assistance according to emergency procedures."},
+{c:"Vital Signs",l:"Intermediate",q:"Why should observations be recorded with their time?",a:["For decoration","To show when measurements were taken and identify changes","To avoid reporting","It is unnecessary"],x:1,e:"Time-stamped observations help the clinical team identify trends and changes."},
+{c:"Vital Signs",l:"Advanced",q:"A patient has an SpO2 reading below their prescribed target. What is the best action?",a:["Ignore it if they are talking","Escalate promptly and follow the care plan","Change the reading","Remove the observation record"],x:1,e:"Report readings below the patient's prescribed target promptly. Assessing and responding to the patient must follow clinical escalation procedures."},
+{c:"Vital Signs",l:"Advanced",q:"Why should a patient-specific oxygen saturation target be followed?",a:["All patients have identical targets","Some patients have individual prescribed targets","The monitor chooses a target","Targets are never important"],x:1,e:"Some patients have individual oxygen saturation targets. Follow their documented clinical plan."},
+
+{c:"Infection Prevention",l:"Beginner",q:"What is one of the most effective ways to prevent infection transmission?",a:["Hand hygiene","Sharing towels","Reusing disposable gloves","Avoiding cleaning"],x:0,e:"Proper hand hygiene is a fundamental infection prevention measure."},
+{c:"Infection Prevention",l:"Beginner",q:"When should healthcare workers clean their hands?",a:["Only at the end of a shift","Before and after appropriate patient-care activities","Only when hands look dirty","Once a week"],x:1,e:"Hand hygiene is required at specific moments before and after patient contact and other care activities."},
+{c:"Infection Prevention",l:"Beginner",q:"What does PPE stand for?",a:["Personal Patient Examination","Personal Protective Equipment","Patient Protection Evaluation","Professional Practice Equipment"],x:1,e:"PPE means Personal Protective Equipment."},
+{c:"Infection Prevention",l:"Beginner",q:"Should disposable gloves be reused between patients?",a:["Yes","Only if they look clean","No","After washing them"],x:2,e:"Disposable gloves must not be reused. Change them between tasks and patients as required."},
+{c:"Infection Prevention",l:"Beginner",q:"What should you do with a used disposable needle?",a:["Put it in ordinary waste","Recap it routinely","Dispose of it immediately in an approved sharps container","Leave it on a trolley"],x:2,e:"Sharps must be disposed of immediately in an approved sharps container, following local policy."},
+{c:"Infection Prevention",l:"Beginner",q:"What is cross-infection?",a:["Transfer of infection between people or environments","A type of medication","A blood pressure reading","A cleaning schedule"],x:0,e:"Cross-infection occurs when infectious agents spread between people or through contaminated environments or equipment."},
+{c:"Infection Prevention",l:"Intermediate",q:"When should gloves be changed?",a:["Only once per shift","Between patients and when moving from a contaminated to a clean task","Only when torn","Never"],x:1,e:"Change gloves between patients and between tasks when indicated. Perform hand hygiene at the required moments."},
+{c:"Infection Prevention",l:"Intermediate",q:"What should you do after a needlestick injury?",a:["Hide it","Wash the area and report immediately using the exposure procedure","Wait for symptoms","Continue working without reporting"],x:1,e:"Follow the workplace exposure protocol immediately, including washing the area, reporting and urgent medical assessment."},
+{c:"Infection Prevention",l:"Intermediate",q:"What is the purpose of cleaning shared clinical equipment?",a:["To improve its colour","To reduce contamination and infection transmission","To make it heavier","To avoid documentation"],x:1,e:"Equipment must be cleaned and disinfected as appropriate between patients and according to policy."},
+{c:"Infection Prevention",l:"Intermediate",q:"What should you do if your hands are visibly soiled?",a:["Use gloves only","Wash with soap and water","Wipe on clothing","Ignore it"],x:1,e:"Visible dirt or contamination should be removed by washing with soap and water according to hand hygiene guidance."},
+{c:"Infection Prevention",l:"Intermediate",q:"What is the correct approach to handling contaminated linen?",a:["Shake it vigorously","Handle it carefully and follow laundry and waste procedures","Place it on the floor","Mix it with clean linen"],x:1,e:"Handle contaminated linen carefully to avoid spreading microorganisms and follow facility procedures."},
+{c:"Infection Prevention",l:"Advanced",q:"What should you do if PPE is damaged during a care task?",a:["Continue regardless","Stop when safe, remove it appropriately, perform hand hygiene and replace it","Give it to another worker","Ignore the damage"],x:1,e:"Damaged PPE may no longer protect effectively. Replace it safely according to workplace procedures."},
+{c:"Infection Prevention",l:"Advanced",q:"Why is correct PPE removal important?",a:["It saves time","It reduces the risk of contaminating yourself or the environment","It prevents documentation","It replaces hand hygiene"],x:1,e:"Incorrect removal can transfer contamination to hands, clothing or surrounding surfaces."},
+
+{c:"Patient Safety",l:"Beginner",q:"What should you do before providing care to a patient?",a:["Assume their identity","Confirm their identity using approved identifiers","Ask another patient","Skip identification"],x:1,e:"Use the approved patient identification procedure before providing care."},
+{c:"Patient Safety",l:"Beginner",q:"What does patient dignity mean?",a:["Ignoring preferences","Treating a person with respect and protecting privacy","Discussing their care publicly","Rushing every task"],x:1,e:"Dignity includes respect, privacy, choice and consideration of individual needs."},
+{c:"Patient Safety",l:"Beginner",q:"What should you do if you notice a patient has fallen?",a:["Move them immediately in every case","Seek assistance, assess immediate danger and follow the falls procedure","Ignore it","Blame the patient"],x:1,e:"Get help, check for immediate danger and follow the facility's post-fall procedure. Do not move a person if injury is suspected unless there is immediate danger."},
+{c:"Patient Safety",l:"Beginner",q:"What is safeguarding?",a:["Protecting people from abuse, neglect and harm","Keeping visitors away","Giving everyone medication","Avoiding communication"],x:0,e:"Safeguarding involves protecting people from abuse, neglect and exploitation."},
+{c:"Patient Safety",l:"Beginner",q:"What should you do if you suspect abuse or neglect?",a:["Keep it secret","Report the concern through safeguarding procedures","Confront everyone publicly","Ignore it"],x:1,e:"Report concerns promptly through the appropriate safeguarding channels."},
+{c:"Patient Safety",l:"Intermediate",q:"Why is accurate documentation important?",a:["It replaces communication","It supports continuity, accountability and safe care","It is only for decoration","It should contain guesses"],x:1,e:"Accurate, timely records help the care team understand what happened and what action was taken."},
+{c:"Patient Safety",l:"Intermediate",q:"What is the best way to protect patient confidentiality?",a:["Share records with friends","Discuss patient information only with authorised people for legitimate care purposes","Post patient details online","Leave files open to everyone"],x:1,e:"Only access and share patient information when authorised and necessary for care."},
+{c:"Patient Safety",l:"Intermediate",q:"What should you do if you make a documentation error?",a:["Erase the record secretly","Follow the approved correction procedure and report when required","Ask someone to hide it","Delete the whole record"],x:1,e:"Never conceal errors. Correct records transparently according to policy, preserving the original information."},
+{c:"Patient Safety",l:"Intermediate",q:"A patient refuses personal care. What should you do?",a:["Force them","Respect the refusal, explore concerns and report or document appropriately","Ignore their wishes","Threaten them"],x:1,e:"Respect the person's choice and dignity. Explain, listen and seek guidance when necessary."},
+{c:"Patient Safety",l:"Advanced",q:"What should you do if you are asked to perform a task outside your competence?",a:["Attempt it anyway","Explain your limitation and seek an appropriately trained professional","Pretend to know","Ask a patient to do it"],x:1,e:"Work within your training, competence and authorised role. Seek supervision or referral."},
+{c:"Patient Safety",l:"Advanced",q:"What is the purpose of incident reporting?",a:["To blame staff","To document events, support learning and improve safety","To hide mistakes","To punish every patient"],x:1,e:"Incident reporting supports investigation, learning and prevention of future harm."},
+{c:"Patient Safety",l:"Advanced",q:"A patient suddenly becomes unresponsive. What is the priority?",a:["Finish paperwork","Activate the emergency response and follow trained emergency procedures","Leave the room","Offer food or water"],x:1,e:"An unresponsive patient needs an immediate emergency response. Follow local procedures and your current training."},
+
+{c:"Personal Care",l:"Beginner",q:"What should you do before assisting with bathing?",a:["Explain the procedure and obtain consent","Start without speaking","Leave the door open","Ignore preferences"],x:0,e:"Explain the care, obtain consent and protect privacy and dignity."},
+{c:"Personal Care",l:"Beginner",q:"Why is regular repositioning important for patients at risk of pressure injuries?",a:["To cause discomfort","To help reduce prolonged pressure on tissues","To avoid hydration","To replace skin assessment"],x:1,e:"Individualised repositioning helps reduce sustained pressure. Follow the patient's care plan."},
+{c:"Personal Care",l:"Beginner",q:"What should you check when assisting with oral care?",a:["Only the patient's shoes","Mouth condition, comfort and any swallowing concerns","Their television","Nothing"],x:1,e:"Observe oral health and comfort, and report concerns such as pain, sores or swallowing difficulty."},
+{c:"Personal Care",l:"Beginner",q:"What is an important part of safe patient transfer?",a:["Use correct technique and appropriate equipment","Pull the patient by the arms","Rush the movement","Ignore the care plan"],x:0,e:"Assess the patient's needs and follow the moving and handling plan using appropriate equipment."},
+{c:"Personal Care",l:"Beginner",q:"Why is hydration important?",a:["It has no health role","It supports normal body functions","It replaces all meals","It prevents every illness"],x:1,e:"Adequate fluid intake supports normal body functions. Follow any prescribed fluid restrictions."},
+{c:"Personal Care",l:"Intermediate",q:"What should you do if a patient coughs or chokes while eating?",a:["Continue feeding quickly","Stop feeding and seek assistance according to the emergency procedure","Give more food","Leave them alone"],x:1,e:"Stop the meal and respond promptly. Choking can be an emergency; follow your training and local emergency procedure."},
+{c:"Personal Care",l:"Intermediate",q:"What is person-centred care?",a:["Providing identical care to everyone","Care that respects individual needs, preferences and choices","Ignoring care plans","Making every decision for the patient"],x:1,e:"Person-centred care recognises the individual's values, needs, preferences and choices."},
+{c:"Personal Care",l:"Intermediate",q:"What should you do if a patient has difficulty swallowing?",a:["Give large mouthfuls","Stop and report the concern; follow their swallowing plan","Give thin liquids automatically","Ignore coughing"],x:1,e:"Swallowing difficulty can create aspiration risk. Follow the documented plan and seek appropriate clinical guidance."},
+{c:"Personal Care",l:"Intermediate",q:"What should you do when supporting a patient with limited mobility?",a:["Encourage independence within their abilities and care plan","Do everything without asking","Pull their limbs","Ignore pain"],x:0,e:"Support independence safely while respecting ability, comfort and the moving and handling plan."},
+{c:"Personal Care",l:"Intermediate",q:"Why should a patient's skin be observed during personal care?",a:["To judge appearance","To identify possible redness, damage or pressure injuries","To avoid bathing","It is never useful"],x:1,e:"Observation may identify early skin changes. Report concerns and follow skin-care procedures."},
+{c:"Personal Care",l:"Advanced",q:"A patient has a new red area over a bony prominence. What should you do?",a:["Massage it firmly","Report it promptly and follow the skin-care plan","Ignore it","Apply any cream without guidance"],x:1,e:"New redness may indicate pressure damage. Report it and follow clinical instructions; do not massage the area."}
 ];
 
-let current = 0;
-let points = 0;
-let answered = false;
+let session=[];
+let index=0;
+let points=0;
+let answered=false;
+let categoryResults={};
 
-function showQuestion() {
-  answered = false;
-  const item = questions[current];
-  document.getElementById("counter").textContent =
-    `Question ${current + 1} of ${questions.length}`;
-  document.getElementById("bar").style.width =
-    `${current / questions.length * 100}%`;
-  document.getElementById("question").textContent = item.q;
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("next").hidden = true;
+const $=id=>document.getElementById(id);
 
-  const container = document.getElementById("options");
-  container.innerHTML = "";
-
-  item.a.forEach((answer, index) => {
-    const button = document.createElement("button");
-    button.className = "option";
-    button.textContent = answer;
-    button.onclick = () => chooseAnswer(index);
-    container.appendChild(button);
-  });
+function shuffle(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
 }
 
-function chooseAnswer(index) {
-  if (answered) return;
-  answered = true;
-
-  const item = questions[current];
-  const buttons = document.querySelectorAll(".option");
-
-  buttons.forEach((button, i) => {
-    button.disabled = true;
-    if (i === item.correct) button.classList.add("correct");
-    if (i === index && index !== item.correct) {
-      button.classList.add("wrong");
-    }
-  });
-
-  if (index === item.correct) {
-    points++;
-    document.getElementById("feedback").textContent =
-      "Correct! " + item.why;
-  } else {
-    document.getElementById("feedback").textContent =
-      "Not quite. " + item.why;
-  }
-
-  document.getElementById("next").hidden = false;
-  document.getElementById("next").textContent =
-    current === questions.length - 1 ? "See results" : "Next question";
+function start(){
+ const c=$("category").value;
+ const l=$("level").value;
+ session=shuffle(questions.filter(q=>(c==="All"||q.c===c)&&(l==="All"||q.l===l)));
+ if(!session.length){alert("No questions found.");return;}
+ index=0;points=0;categoryResults={};
+ $("setup").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("quiz").classList.remove("hidden");
+ showQuestion();
 }
 
-document.getElementById("next").onclick = () => {
-  current++;
-  if (current < questions.length) {
-    showQuestion();
-  } else {
-    document.getElementById("quiz").hidden = true;
-    document.getElementById("result").hidden = false;
-    document.getElementById("score").textContent =
-      `You scored ${points} out of ${questions.length}.`;
-  }
+function showQuestion(){
+ answered=false;
+ const q=session[index];
+ $("counter").textContent=`Question ${index+1} of ${session.length}`;
+ $("details").textContent=`${q.c} · ${q.l}`;
+ $("bar").style.width=(index/session.length*100)+"%";
+ $("question").textContent=q.q;
+ $("feedback").classList.add("hidden");
+ $("next").classList.add("hidden");
+ $("options").innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.textContent=String.fromCharCode(65+i)+". "+answer;
+  b.onclick=()=>choose(i);
+  $("options").appendChild(b);
+ });
+}
+
+function choose(choice){
+ if(answered)return;
+ answered=true;
+ const q=session[index];
+ const buttons=$("options").querySelectorAll("button");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.x)b.classList.add("correct");
+  if(i===choice&&choice!==q.x)b.classList.add("wrong");
+ });
+ categoryResults[q.c]??={right:0,total:0};
+ categoryResults[q.c].total++;
+ if(choice===q.x){
+  points++;
+  categoryResults[q.c].right++;
+  $("feedback").textContent="Correct! "+q.e;
+ }else{
+  $("feedback").textContent="Not quite. Correct answer: "+q.a[q.x]+". "+q.e;
+ }
+ $("feedback").classList.remove("hidden");
+ $("next").textContent=index===session.length-1?"View results":"Next question";
+ $("next").classList.remove("hidden");
+}
+
+$("next").onclick=()=>{
+ index++;
+ if(index<session.length)showQuestion();
+ else finish();
 };
 
-function restart() {
-  current = 0;
-  points = 0;
-  document.getElementById("quiz").hidden = false;
-  document.getElementById("result").hidden = true;
-  showQuestion();
+function finish(){
+ $("quiz").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ $("bar").style.width="100%";
+ const percent=Math.round(points/session.length*100);
+ $("score").textContent=`${points} / ${session.length}`;
+ $("percentage").textContent=`Your score: ${percent}%`;
+ $("remark").textContent=percent>=80?"Excellent effort! Keep learning.":percent>=60?"Good progress. Review the explanations and practise again.":"Keep practising. Review the learning materials and try again.";
+ $("summary").innerHTML="";
+ Object.entries(categoryResults).forEach(([name,data])=>{
+  const p=document.createElement("p");
+  p.textContent=`${name}: ${data.right} correct out of ${data.total}`;
+  $("summary").appendChild(p);
+ });
 }
 
-showQuestion();
+function restart(){start();}
+function showAll(){
+ $("result").classList.add("hidden");
+ $("setup").classList.remove("hidden");
+}
+$("start").onclick=start;
 </script>
 </body>
 </html>
